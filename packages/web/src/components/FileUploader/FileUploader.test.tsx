@@ -168,3 +168,21 @@ test('FileUploader ignores the already selected file when multiple is false', as
 
   expect(onFilesChange).toHaveBeenCalledTimes(1);
 });
+
+test('FileUploader renders the file count live region before any file is chosen', () => {
+  render(<FileUploader />);
+  expect(screen.getByRole('status')).toBeEmptyDOMElement();
+});
+
+test('FileUploader hides the visible file count from screen readers', async () => {
+  const { user, container } = renderWithUser(<FileUploader maxFiles={3} />);
+
+  await user.upload(fileInput(container), [
+    textFile('a.txt'),
+    textFile('b.txt'),
+  ]);
+
+  expect(
+    screen.getByText('2 of 3 files', { selector: '[aria-hidden]' }),
+  ).toBeInTheDocument();
+});

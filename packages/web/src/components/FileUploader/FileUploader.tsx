@@ -8,6 +8,7 @@ import {
 } from '@a-little-world/little-world-design-system-core';
 import Button from '../Button/Button';
 import { CloseIcon, UploadIcon } from '../Icon';
+import { VisuallyHidden } from '../StarRating/styles';
 import {
   DropZone,
   DropZoneIcon,
@@ -200,10 +201,9 @@ const FileUploader: React.FC<FileUploaderProps> = ({
     </Button>
   );
 
+  const fileCountText = fileCountLabel(files.length, fileLimit);
   const fileCount = multiple && (
-    <FileCount role="status">
-      {fileCountLabel(files.length, fileLimit)}
-    </FileCount>
+    <FileCount aria-hidden>{fileCountText}</FileCount>
   );
 
   const renderContent = () => {
@@ -315,6 +315,11 @@ const FileUploader: React.FC<FileUploaderProps> = ({
           e.target.value = '';
         }}
       />
+      {multiple && (
+        <VisuallyHidden role="status">
+          {!isEmpty && fileCountText}
+        </VisuallyHidden>
+      )}
       {renderContent()}
     </DropZone>
   );
