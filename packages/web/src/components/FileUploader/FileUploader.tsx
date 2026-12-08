@@ -1,11 +1,17 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useTheme } from 'styled-components';
 import {
   ButtonAppearance,
   ButtonSizes,
   FileUploaderError,
   FileUploaderProps,
 } from '@a-little-world/little-world-design-system-core';
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import { useTheme } from 'styled-components';
 import Button from '../Button/Button';
 import { CloseIcon, UploadIcon } from '../Icon';
 import { VisuallyHidden } from '../StarRating/styles';
@@ -76,15 +82,28 @@ const FileUploader: React.FC<FileUploaderProps> = ({
   const filesRef = useRef<File[]>([]);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dropZoneRef = useRef<HTMLDivElement>(null);
+  const hadFocusBeforeChange = useRef(false);
 
   const fileLimit = multiple ? maxFiles : 1;
   const canPickFiles = !disabled && (!multiple || files.length < fileLimit);
   const pickFilesLabel = multiple ? addFilesLabel : chooseFileLabel;
 
   const setFiles = useCallback((next: File[]) => {
+    hadFocusBeforeChange.current = !!dropZoneRef.current?.contains(
+      document.activeElement,
+    );
     filesRef.current = next;
     setFilesState(next);
   }, []);
+
+  // focused button may unmount when file list changes
+  useLayoutEffect(() => {
+    const dropZone = dropZoneRef.current;
+    if (!hadFocusBeforeChange.current || !dropZone) return;
+    hadFocusBeforeChange.current = false;
+    if (!dropZone.contains(document.activeElement)) dropZone.focus();
+  }, [files]);
 
   const isSingleImagePreview =
     files.length === 1 && files[0].type.startsWith('image/');
@@ -292,6 +311,7 @@ const FileUploader: React.FC<FileUploaderProps> = ({
 
   return (
     <DropZone
+      ref={dropZoneRef}
       $dragging={isDragging}
       $disabled={disabled}
       onClick={isEmpty ? openPicker : undefined}
@@ -301,7 +321,7 @@ const FileUploader: React.FC<FileUploaderProps> = ({
       onDragLeave={onDragLeave}
       aria-disabled={isEmpty ? disabled : undefined}
       role={isEmpty ? 'button' : undefined}
-      tabIndex={isEmpty && !disabled ? 0 : undefined}
+      tabIndex={isEmpty && !disabled ? 0 : -1}
     >
       <input
         ref={inputRef}

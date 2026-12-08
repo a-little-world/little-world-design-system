@@ -1,6 +1,6 @@
 import React from 'react';
 import userEvent from '@testing-library/user-event';
-import { render, renderWithUser, screen } from '../../testUtils';
+import { fireEvent, render, renderWithUser, screen } from '../../testUtils';
 import FileUploader from './FileUploader';
 
 const textFile = (name: string) =>
@@ -167,6 +167,20 @@ test('FileUploader ignores the already selected file when multiple is false', as
   await user.upload(fileInput(container), textFile('a.txt'));
 
   expect(onFilesChange).toHaveBeenCalledTimes(1);
+});
+
+test('FileUploader keeps focus in the drop zone when a focused button disappears', async () => {
+  const { user, container } = renderWithUser(<FileUploader label="Upload" />);
+  const dropZone = screen.getByRole('button', { name: /^Upload/ });
+
+  dropZone.focus();
+  fireEvent.change(fileInput(container), {
+    target: { files: [textFile('a.txt')] },
+  });
+  expect(dropZone).toHaveFocus();
+
+  await user.click(screen.getByRole('button', { name: 'Remove a.txt' }));
+  expect(screen.getByRole('button', { name: /^Upload/ })).toHaveFocus();
 });
 
 test('FileUploader renders the file count live region before any file is chosen', () => {
