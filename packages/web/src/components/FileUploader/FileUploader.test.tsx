@@ -156,3 +156,15 @@ test('FileUploader uses the given limit texts', async () => {
   ]);
   expect(screen.getByRole('status')).toHaveTextContent('2 von 3 Dateien');
 });
+
+test('FileUploader ignores the already selected file when multiple is false', async () => {
+  const onFilesChange = jest.fn();
+  const { user, container } = renderWithUser(
+    <FileUploader multiple={false} onFilesChange={onFilesChange} />,
+  );
+
+  await user.upload(fileInput(container), textFile('a.txt'));
+  await user.upload(fileInput(container), textFile('a.txt'));
+
+  expect(onFilesChange).toHaveBeenCalledTimes(1);
+});

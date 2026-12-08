@@ -119,9 +119,7 @@ const FileUploader: React.FC<FileUploaderProps> = ({
         return true;
       });
 
-      // single mode replaces the current file
-      const current = multiple ? filesRef.current : [];
-      const seen = new Set(current.map(fileKey));
+      const seen = new Set(filesRef.current.map(fileKey));
       const added = valid.filter(file => {
         if (seen.has(fileKey(file))) return false;
         seen.add(fileKey(file));
@@ -129,7 +127,7 @@ const FileUploader: React.FC<FileUploaderProps> = ({
       });
       if (!added.length) return;
 
-      const merged = [...current, ...added];
+      const merged = multiple ? [...filesRef.current, ...added] : added;
       if (merged.length > fileLimit) {
         onError?.(
           `Only ${fileLimit} file${fileLimit !== 1 ? 's' : ''} can be uploaded at a time.`,
