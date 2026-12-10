@@ -79,4 +79,9 @@ export const AccordionTrigger = styled(Accordion.Trigger)`
   &[data-state='open'] ${TriggerIcon} {
     transform: rotate(180deg);
   }
+
+  &:disabled {
+    color: ${({ theme }) => theme.color.text.disabled};
+    cursor: not-allowed;
+  }
 `;
