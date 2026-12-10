@@ -143,13 +143,13 @@ const TextInput: React.FC<Props> = ({
           >
             {showPassword ? (
               <EyeClosedIcon
-                label="show password"
+                label="hide password"
                 width={PASSWORD_TOGGLE_ICON_SIZE}
                 height={PASSWORD_TOGGLE_ICON_SIZE}
               />
             ) : (
               <EyeOpenIcon
-                label="hide password"
+                label="show password"
                 width={PASSWORD_TOGGLE_ICON_SIZE}
                 height={PASSWORD_TOGGLE_ICON_SIZE}
               />
