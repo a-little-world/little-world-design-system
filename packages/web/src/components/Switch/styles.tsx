@@ -60,6 +60,11 @@ export const SwitchRoot = styled(Switch.Root)<{ $hasError?: boolean }>`
   &[data-state='checked'] {
     background-color: ${({ theme }) => theme.color.surface.on};
   }
+
+  &:disabled {
+    background-color: ${({ theme }) => theme.color.surface.disabled};
+    cursor: not-allowed;
+  }
 `;
 
 export const SwitchContainer = styled.div`

@@ -27,6 +27,10 @@ export const SliderRange = styled(Range)`
   background-color: ${props => props.theme.color.surface.bold};
   border-radius: 9999px;
   height: 100%;
+
+  &[data-disabled] {
+    background-color: ${props => props.theme.color.text.disabled};
+  }
 `;
 
 export const SliderThumb = styled(Thumb)`
@@ -37,9 +41,15 @@ export const SliderThumb = styled(Thumb)`
   border-radius: 10px;
   border: 1px solid ${props => props.theme.color.border.moderate};
 
-  &:hover {
+  &:hover:not([data-disabled]) {
     background-color: ${props => props.theme.color.surface.primary};
     cursor: grab;
+  }
+
+  &[data-disabled] {
+    background-color: ${({ theme }) => theme.color.surface.disabled};
+    border-color: ${({ theme }) => theme.color.border.disabled};
+    cursor: not-allowed;
   }
 
   &:focus {

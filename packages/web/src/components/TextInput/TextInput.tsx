@@ -104,6 +104,7 @@ const TextInput: React.FC<Props> = ({
           <TelephoneInput
             country="de"
             onlyCountries={onlyCountries}
+            disabled={inputProps.disabled}
             disableDropdown={onlyCountries?.length === 1}
             onChange={handleTelephoneChange}
             inputProps={{

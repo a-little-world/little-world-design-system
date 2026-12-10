@@ -28,6 +28,7 @@ const Slider = ({
   ariaLabel,
   cannotError = false,
   defaultValue,
+  disabled,
   error,
   id,
   inputRef,
@@ -58,6 +59,7 @@ const Slider = ({
         id={id}
         ref={inputRef}
         defaultValue={defaultValue}
+        disabled={disabled}
         max={steps.length - 1}
         onValueChange={onValueChange}
         value={value || defaultValue}

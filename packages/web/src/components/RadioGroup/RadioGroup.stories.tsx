@@ -108,3 +108,24 @@ export const Inline = args => {
     />
   );
 };
+
+export const Disabled = () => {
+  const items = [
+    { value: 'love', id: 'love-disabled', label: 'Love' },
+    { value: 'dreams', id: 'dreams-disabled', label: 'Dreams' },
+    { value: 'hope', id: 'hope-disabled', label: 'Hope' },
+  ];
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <RadioGroup items={items} value="love" label="Classic" disabled />
+      <RadioGroup
+        items={items.map(item => ({ ...item, id: `${item.id}-pill` }))}
+        type={RadioGroupVariations.Pill}
+        value="love"
+        label="Pill"
+        disabled
+      />
+    </div>
+  );
+};
