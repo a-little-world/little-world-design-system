@@ -64,6 +64,7 @@ export const SwitchRoot = styled(Switch.Root)<{ $hasError?: boolean }>`
 
   &:disabled {
     background-color: ${({ theme }) => theme.color.surface.disabled};
+    box-shadow: inset 0 0 0 1px ${({ theme }) => theme.color.border.disabled};
     cursor: not-allowed;
   }
 `;
@@ -87,5 +88,10 @@ export const SwitchThumb = styled(Switch.Thumb)`
 
   &[data-state='checked'] {
     transform: translateX(28px);
+  }
+
+  &[data-disabled] {
+    background-color: ${({ theme }) => theme.color.text.disabled};
+    box-shadow: none;
   }
 `;
