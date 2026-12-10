@@ -1,5 +1,6 @@
 import { Range, Root, Thumb, Track } from '@radix-ui/react-slider';
 import styled from 'styled-components';
+import { coreColors } from '@a-little-world/little-world-design-system-core';
 
 export const SliderWrapper = styled.div``;
 
@@ -37,12 +38,12 @@ export const SliderThumb = styled(Thumb)`
   display: block;
   width: ${({ theme }) => theme.spacing.small};
   height: ${({ theme }) => theme.spacing.small};
-  background-color: ${({ theme }) => theme.color.surface.primary};
+  background-color: ${coreColors.white};
   border-radius: 10px;
   border: 1px solid ${props => props.theme.color.border.moderate};
 
   &:hover:not([data-disabled]) {
-    background-color: ${props => props.theme.color.surface.primary};
+    background-color: ${coreColors.white};
     cursor: grab;
   }
 
