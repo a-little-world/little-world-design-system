@@ -41,16 +41,12 @@ const Slider = ({
 }: SliderProps) => {
   const generatedId = useId();
   const errorId = `${id ?? generatedId}-error`;
+  const labelId = `${id ?? generatedId}-label`;
 
   return (
     <SliderWrapper>
       {label && (
-        <Label
-          bold
-          htmlFor={label}
-          tooltipText={labelTooltip}
-          required={required}
-        >
+        <Label bold id={labelId} tooltipText={labelTooltip} required={required}>
           {label}
         </Label>
       )}
@@ -69,6 +65,7 @@ const Slider = ({
         </SliderTrack>
         <SliderThumb
           aria-label={ariaLabel}
+          aria-labelledby={!ariaLabel && label ? labelId : undefined}
           aria-invalid={Boolean(error) || undefined}
           aria-describedby={error ? errorId : undefined}
         />
