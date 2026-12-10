@@ -1,5 +1,6 @@
 import * as Switch from '@radix-ui/react-switch';
 import styled, { css } from 'styled-components';
+import { coreColors } from '@a-little-world/little-world-design-system-core';
 
 export const SwitchWrapper = styled.div<{
   $fullWidth?: boolean;
@@ -77,7 +78,7 @@ export const SwitchThumb = styled(Switch.Thumb)`
   display: block;
   width: 24px;
   height: 24px;
-  background-color: ${({ theme }) => theme.color.surface.primary};
+  background-color: ${coreColors.white};
   border-radius: 9999px;
   box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
   transition: transform 100ms;
