@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Decorator } from '@storybook/react-webpack5';
 import { DecoratorHelpers } from '@storybook/addon-themes';
-import { ThemeProvider } from 'styled-components';
+import { ThemeProvider, createGlobalStyle } from 'styled-components';
 
 import GlobalStyles from '../src/globalStyles';
 import { themes } from '../src/theme';
@@ -11,6 +11,12 @@ DecoratorHelpers.initializeThemeState(
   Object.keys(themes),
   ThemeVariants.light,
 );
+
+const DocsPreviewBackground = createGlobalStyle`
+  .sbdocs-preview {
+    background: ${({ theme }) => theme.color.surface.background};
+  }
+`;
 
 const withStyledTheme: Decorator = (Story, { globals, parameters }) => {
   const themeOverride = parameters.themes?.themeOverride;
@@ -22,6 +28,7 @@ const withStyledTheme: Decorator = (Story, { globals, parameters }) => {
   return (
     <ThemeProvider theme={theme}>
       <GlobalStyles />
+      <DocsPreviewBackground />
       <Story />
     </ThemeProvider>
   );
