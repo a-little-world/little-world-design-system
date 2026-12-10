@@ -4,6 +4,7 @@ import styled, { css } from 'styled-components';
 import { INPUT_ERROR_CSS } from '../InputError/InputError';
 import { BODY_5_CSS } from '../Text/styles';
 import { InputHeight } from '../TextInput/TextInput';
+import { DISABLED_CSS } from '../../utils/styles';
 
 export const COMBOBOX_MAX_WIDTH = '300px';
 
@@ -58,7 +59,7 @@ export const ComboboxInputGroup = styled(Combobox.InputGroup)<{
   ${({ $disabled }) =>
     $disabled &&
     css`
-      background-color: ${({ theme }) => theme.color.surface.disabled};
+      ${DISABLED_CSS}
     `}
 
   ${({ $hasError }) => $hasError && INPUT_ERROR_CSS}
@@ -94,6 +95,11 @@ export const ComboboxChip = styled(Combobox.Chip)`
     background-color: ${({ theme }) => theme.color.surface.bold};
     color: ${({ theme }) => theme.color.text.primary};
   }
+
+  &[data-disabled] {
+    color: ${({ theme }) => theme.color.text.disabled};
+    box-shadow: inset 0 0 0 1px ${({ theme }) => theme.color.border.disabled};
+  }
 `;
 
 export const ComboboxChipRemove = styled(Combobox.ChipRemove)`
@@ -120,6 +126,10 @@ export const ComboboxChipOverflow = styled.span`
   align-self: stretch;
   color: ${({ theme }) => theme.color.text.tertiary};
   padding: 0 ${({ theme }) => theme.spacing.xxsmall};
+
+  [data-disabled] & {
+    color: ${({ theme }) => theme.color.text.disabled};
+  }
 `;
 
 export const ComboboxInput = styled(Combobox.Input)<{
@@ -189,7 +199,7 @@ const actionButtonStyles = css`
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.5;
+    color: ${({ theme }) => theme.color.text.disabled};
   }
 
   svg {
