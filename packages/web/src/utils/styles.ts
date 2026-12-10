@@ -12,6 +12,10 @@ export const DISABLED_CSS = css`
   border-color: ${({ theme }) => theme.color.border.disabled};
   color: ${({ theme }) => theme.color.text.disabled};
   cursor: not-allowed;
+
+  &::placeholder {
+    color: ${({ theme }) => theme.color.text.disabled};
+  }
 `;
 
 /** Resets visual effects that break in forced-colors mode. Apply to all buttons. */
