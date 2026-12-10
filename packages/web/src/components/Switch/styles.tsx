@@ -19,6 +19,10 @@ export const SwitchWrapper = styled.div<{
         justify-content: space-between;
       `}
     `}
+
+  &:has(button:disabled) {
+    color: ${({ theme }) => theme.color.text.disabled};
+  }
 `;
 
 export const LabelContainer = styled.div<{
