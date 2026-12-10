@@ -80,6 +80,7 @@ export const BackdropContainer = styled.dialog<{ $active: boolean }>`
   margin: 0;
   padding: ${({ theme }) => theme.spacing.small};
   border: none;
+  color: ${({ theme }) => theme.color.text.primary};
   background-color: rgba(51, 51, 51, 0.3);
   backdrop-filter: blur(8px);
   opacity: 0;
