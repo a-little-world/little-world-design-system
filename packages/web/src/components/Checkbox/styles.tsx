@@ -41,6 +41,7 @@ export const CheckboxButtonContainer = styled(Checkbox.Root)<{
       return theme.color.border.subtle;
     }};
   border-radius: ${({ theme }) => theme.radius.xxsmall};
+  color: ${({ theme }) => theme.color.text.primary};
   background: ${({ checked, $hasError, theme }) => {
     if (checked) {
       return $hasError ? theme.color.surface.error : theme.color.surface.accent;
