@@ -107,3 +107,13 @@ export const NonClickableVertical = () => {
     </div>
   );
 };
+
+export const Disabled = () => (
+  <Stepper
+    steps={steps}
+    activeStepIndex={1}
+    orientation="horizontal"
+    onSelectStep={() => null}
+    disabled
+  />
+);

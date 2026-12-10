@@ -26,6 +26,7 @@ export type StepperStep = {
 export type StepperProps = {
   steps: StepperStep[];
   activeStepIndex: number;
+  disabled?: boolean;
   onSelectStep?: (id: string) => void;
   orientation?: StepperOrientation;
   size?: StepperSize;
