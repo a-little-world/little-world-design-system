@@ -1,5 +1,6 @@
 import { Combobox } from '@base-ui/react/combobox';
 import styled, { css } from 'styled-components';
+import { coreColors } from '@a-little-world/little-world-design-system-core';
 
 import { INPUT_ERROR_CSS } from '../InputError/InputError';
 import { BODY_5_CSS } from '../Text/styles';
@@ -93,7 +94,7 @@ export const ComboboxChip = styled(Combobox.Chip)`
 
   &[data-highlighted] {
     background-color: ${({ theme }) => theme.color.surface.bold};
-    color: ${({ theme }) => theme.color.text.primary};
+    color: ${coreColors.black};
   }
 
   &[data-disabled] {
