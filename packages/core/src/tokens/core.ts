@@ -31,6 +31,7 @@ export const coreColors = {
   red10: '#ffdde1',
   red20: '#e04d4d',
   red30: '#f91010',
+  red35: '#c80000',
   red40: '#4a191b',
   yellow10: '#fef9d9',
   yellow20: '#ffe766',

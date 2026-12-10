@@ -59,7 +59,7 @@ export const colors = {
         link: coreColors.blue40,
         button: coreColors.white,
         control: coreColors.gray20,
-        error: coreColors.red30,
+        error: coreColors.red35,
         success: coreColors.green40,
         warning: coreColors.yellow50,
         info: coreColors.blue50,
