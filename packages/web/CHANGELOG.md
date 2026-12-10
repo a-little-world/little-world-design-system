@@ -1,5 +1,34 @@
 # @a-little-world/little-world-design-system
 
+## 3.6.0
+
+### Minor Changes
+
+- Accordion: items accept `disabled`.
+- Add disabled styles to TextInput, TextArea, Checkbox, CheckboxButton, RadioGroup, Switch and Slider, and grey out the Select chevron when disabled. Placeholders in disabled inputs are dimmed too.
+- Link: add `disabled`. A disabled link doesn't navigate, is skipped when tabbing and is greyed out, or styled like a disabled button for button-style links.
+- Stepper: add `disabled`, which stops clickable steps from being clicked and dims them.
+
+### Patch Changes
+
+- CheckboxGrid: dark mode uses dark cells instead of light ones.
+- Combobox: chips, the overflow count, the clear and open buttons and the field are greyed out when disabled.
+- Combobox: the highlighted option uses black text so it meets WCAG AA in dark mode.
+- Switch, RadioGroup and Slider: `label` now gives the control its accessible name. Switch falls back to a generated `id` when none is passed.
+- Dark mode: readable text in CheckboxButton labels, Accordion headings, Modal and Dialog content, Banner and tooltip-style Popovers. Banner text is also readable on its default light background now. Tooltip-style Popovers use a darker blue so their text meets WCAG AA in both themes.
+- Button: disabled icon buttons no longer show a grey box.
+- NavigationMenu: the callout uses a dark blue gradient with light text in both themes, and the indicator arrow follows the theme instead of always being white.
+- TextInput: the show-password button is disabled together with the input.
+- TextInput: the password toggle is named "show password" while the password is hidden and "hide password" while it is shown. The names were swapped.
+- Signature: the canvas follows the theme, and the disabled state uses the shared disabled colours. The exported image stays dark ink on white unless `strokeColor` or `backgroundColor` is set.
+- Slider: `disabled` now disables the slider.
+- StarRating: empty stars are visible in both themes.
+- StatusMessage: Info uses `surface.info` as its background, so it follows the dark theme. No change in light mode.
+- Switch and Slider: thumbs are white in both themes, so they stay visible in dark mode. Switch tracks are dark grey when off and dark green when on, so they meet WCAG contrast in both themes. A disabled Switch has an outlined track, a grey thumb and dimmed labels.
+- Switch: tapping it in a mobile webview no longer flashes a green box.
+- Updated dependencies
+  - @a-little-world/little-world-design-system-core@1.22.0
+
 ## 3.5.0
 
 ### Minor Changes
