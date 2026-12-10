@@ -139,6 +139,7 @@ const TextInput: React.FC<Props> = ({
             type="button"
             variation={ButtonVariations.Icon}
             onClick={handlePasswordVisibilityToggle}
+            disabled={inputProps.disabled}
           >
             {showPassword ? (
               <EyeClosedIcon
