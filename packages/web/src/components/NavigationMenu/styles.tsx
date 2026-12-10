@@ -1,5 +1,6 @@
 import * as RadixNavigationMenu from '@radix-ui/react-navigation-menu';
 import styled, { css } from 'styled-components';
+import { coreColors } from '@a-little-world/little-world-design-system-core';
 
 import {
   enterFromLeft,
@@ -135,7 +136,7 @@ export const NavMenuIndicator = styled(RadixNavigationMenu.Indicator)`
 export const NavMenuIndicatorArrow = styled.div`
   position: relative;
   top: 70%;
-  background-color: white;
+  background-color: ${({ theme }) => theme.color.surface.primary};
   width: 10px;
   height: 10px;
   transform: rotate(45deg);
@@ -265,8 +266,11 @@ export const Callout = styled(Link)`
   flex-direction: column;
   width: 100%;
   height: 100%;
-  background: ${({ theme }) =>
-    `linear-gradient(135deg, ${theme.color.text.primary} 0%, ${theme.color.border.bold} 100%)`};
+  background: linear-gradient(
+    135deg,
+    ${coreColors.blue50} 0%,
+    ${coreColors.blue40} 100%
+  );
   border-radius: 6px;
   padding: 25px;
   text-decoration: none;
@@ -280,14 +284,14 @@ export const Callout = styled(Link)`
 `;
 
 export const CalloutHeading = styled(Text)`
-  color: ${({ theme }) => theme.color.text.reversed};
+  color: ${({ theme }) => theme.color.text.button};
   font-size: 18px;
   font-weight: 500;
   line-height: 1.2;
 `;
 
 export const CalloutText = styled(Text)`
-  color: ${({ theme }) => theme.color.text.reversed};
+  color: ${({ theme }) => theme.color.text.button};
   font-size: 14px;
   line-height: 1.3;
 `;
