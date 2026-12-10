@@ -116,7 +116,7 @@ export const colors = {
         accent: coreColors.gray65,
         bold: coreColors.blue30,
         selected: coreColors.orange30,
-        subtle: coreColors.orange10,
+        subtle: coreColors.blue50,
         message: coreColors.brown10,
         indicator: coreColors.green35,
         highlight: coreColors.orange25,
