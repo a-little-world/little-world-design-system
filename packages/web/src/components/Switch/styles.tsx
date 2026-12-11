@@ -45,7 +45,7 @@ export const SwitchRoot = styled(Switch.Root)<{ $hasError?: boolean }>`
   background-color: ${coreColors.gray45};
   border-radius: 9999px;
   position: relative;
-  -webkit-tap-highlight-color: ${({ theme }) => theme.color.surface.on};
+  -webkit-tap-highlight-color: transparent;
 
   &:focus {
     box-shadow: 0 0 0 2px ${({ theme }) => theme.color.border.minimal};
