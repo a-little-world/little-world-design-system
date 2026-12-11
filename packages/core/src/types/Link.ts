@@ -11,6 +11,7 @@ export interface LinkBaseProps {
   buttonSize?: ButtonSizes;
   children: ReactNode;
   color?: string;
+  disabled?: boolean;
   href?: string;
   onClick?: () => void;
   state?: any;

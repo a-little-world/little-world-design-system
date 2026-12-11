@@ -28,6 +28,7 @@ const Slider = ({
   ariaLabel,
   cannotError = false,
   defaultValue,
+  disabled,
   error,
   id,
   inputRef,
@@ -40,16 +41,12 @@ const Slider = ({
 }: SliderProps) => {
   const generatedId = useId();
   const errorId = `${id ?? generatedId}-error`;
+  const labelId = `${id ?? generatedId}-label`;
 
   return (
     <SliderWrapper>
       {label && (
-        <Label
-          bold
-          htmlFor={label}
-          tooltipText={labelTooltip}
-          required={required}
-        >
+        <Label bold id={labelId} tooltipText={labelTooltip} required={required}>
           {label}
         </Label>
       )}
@@ -58,6 +55,7 @@ const Slider = ({
         id={id}
         ref={inputRef}
         defaultValue={defaultValue}
+        disabled={disabled}
         max={steps.length - 1}
         onValueChange={onValueChange}
         value={value || defaultValue}
@@ -67,6 +65,7 @@ const Slider = ({
         </SliderTrack>
         <SliderThumb
           aria-label={ariaLabel}
+          aria-labelledby={!ariaLabel && label ? labelId : undefined}
           aria-invalid={Boolean(error) || undefined}
           aria-describedby={error ? errorId : undefined}
         />

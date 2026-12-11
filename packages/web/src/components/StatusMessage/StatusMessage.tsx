@@ -69,7 +69,7 @@ const StatusMessageWrapper = styled.div<{
 
     // default is Info type
     return css`
-      background: ${theme.color.surface.subtle};
+      background: ${theme.color.surface.info};
       color: ${theme.color.text.info};
       border: ${$withBorder ? `1px solid ${theme.color.border.info}` : 'none'};
     `;

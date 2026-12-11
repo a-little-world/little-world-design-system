@@ -42,13 +42,14 @@ const RadioGroup: React.FC<Props> = ({
   const isPill = type === RadioGroupVariations.Pill;
   const generatedId = useId();
   const errorId = `${rest.id ?? generatedId}-error`;
+  const labelId = `${rest.id ?? generatedId}-label`;
 
   return (
     <RadioGroupWrapper $inline={inline}>
       {label && (
         <Label
           bold
-          htmlFor={label}
+          id={labelId}
           tooltipText={labelTooltip}
           marginBottom={inline ? '0' : undefined}
           required={required}
@@ -60,6 +61,7 @@ const RadioGroup: React.FC<Props> = ({
         <>
           <PillRoot
             ref={inputRef}
+            aria-labelledby={label ? labelId : undefined}
             value={value}
             name={label}
             required={required}
@@ -88,6 +90,7 @@ const RadioGroup: React.FC<Props> = ({
       ) : (
         <RadioGroupRoot
           ref={inputRef}
+          aria-labelledby={label ? labelId : undefined}
           value={value}
           name={label}
           required={required}

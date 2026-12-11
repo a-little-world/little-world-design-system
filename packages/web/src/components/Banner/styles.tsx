@@ -11,7 +11,8 @@ export const BannerWrapper = styled.div<{
   background-position: center;
   background-size: cover;
   padding: ${({ theme }) => theme.spacing.medium};
-  color: ${({ theme }) => theme.color.text.reversed};
+  color: ${({ $background, theme }) =>
+    $background ? theme.color.text.button : theme.color.text.primary};
   width: 100%;
   justify-content: center;
 

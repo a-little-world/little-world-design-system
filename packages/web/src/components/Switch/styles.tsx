@@ -1,5 +1,6 @@
 import * as Switch from '@radix-ui/react-switch';
 import styled, { css } from 'styled-components';
+import { coreColors } from '@a-little-world/little-world-design-system-core';
 
 export const SwitchWrapper = styled.div<{
   $fullWidth?: boolean;
@@ -18,6 +19,10 @@ export const SwitchWrapper = styled.div<{
         justify-content: space-between;
       `}
     `}
+
+  &:has(button:disabled) {
+    color: ${({ theme }) => theme.color.text.disabled};
+  }
 `;
 
 export const LabelContainer = styled.div<{
@@ -37,10 +42,10 @@ export const LabelContainer = styled.div<{
 export const SwitchRoot = styled(Switch.Root)<{ $hasError?: boolean }>`
   width: 56px;
   height: 32px;
-  background-color: ${({ theme }) => theme.color.border.subtle};
+  background-color: ${coreColors.gray45};
   border-radius: 9999px;
   position: relative;
-  -webkit-tap-highlight-color: ${({ theme }) => theme.color.surface.on};
+  -webkit-tap-highlight-color: transparent;
 
   &:focus {
     box-shadow: 0 0 0 2px ${({ theme }) => theme.color.border.minimal};
@@ -50,7 +55,6 @@ export const SwitchRoot = styled(Switch.Root)<{ $hasError?: boolean }>`
     $hasError &&
     css`
       box-shadow: 0 0 0 2px ${({ theme }) => theme.color.border.error};
-      background-color: ${({ theme }) => theme.color.surface.secondary};
 
       &:focus {
         box-shadow: 0 0 0 2px ${({ theme }) => theme.color.border.error};
@@ -58,7 +62,13 @@ export const SwitchRoot = styled(Switch.Root)<{ $hasError?: boolean }>`
     `}
 
   &[data-state='checked'] {
-    background-color: ${({ theme }) => theme.color.surface.on};
+    background-color: ${coreColors.green40};
+  }
+
+  &:disabled {
+    background-color: ${({ theme }) => theme.color.surface.disabled};
+    box-shadow: inset 0 0 0 1px ${({ theme }) => theme.color.border.disabled};
+    cursor: not-allowed;
   }
 `;
 
@@ -72,7 +82,7 @@ export const SwitchThumb = styled(Switch.Thumb)`
   display: block;
   width: 24px;
   height: 24px;
-  background-color: ${({ theme }) => theme.color.surface.primary};
+  background-color: ${coreColors.white};
   border-radius: 9999px;
   box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
   transition: transform 100ms;
@@ -81,5 +91,10 @@ export const SwitchThumb = styled(Switch.Thumb)`
 
   &[data-state='checked'] {
     transform: translateX(28px);
+  }
+
+  &[data-disabled] {
+    background-color: ${({ theme }) => theme.color.text.disabled};
+    box-shadow: none;
   }
 `;

@@ -1,5 +1,17 @@
 # @a-little-world/little-world-design-system-core
 
+## 1.22.0
+
+### Minor Changes
+
+- Add `disabled` to `AccordionItemProps`, `LinkBaseProps` and `StepperProps`.
+- Add the `red35` core color.
+
+### Patch Changes
+
+- Light theme: `text.error` uses the darker `red35` so error text meets WCAG AA. Dark theme: `text.heading` is lighter (`blue30`) and `text.control` dark, so headings and secondary buttons meet WCAG AA.
+- Dark theme: lighter `text.warning`, `text.info`, `border.warning` and `border.info`, and a dark `surface.warning`, so warning and info messages are readable. `surface.subtle` is now dark blue instead of light orange.
+
 ## 1.21.0
 
 ### Minor Changes
