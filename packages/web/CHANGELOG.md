@@ -1,5 +1,11 @@
 # @a-little-world/little-world-design-system
 
+## 3.5.1
+
+### Patch Changes
+
+- CheckboxButton: clicking the label toggles the checkbox again (it toggled twice before, so nothing changed).
+
 ## 3.5.0
 
 ### Minor Changes
