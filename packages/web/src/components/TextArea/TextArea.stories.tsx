@@ -24,3 +24,12 @@ MessageBox.args = {
   expandable: true,
   size: TextAreaSize.Xsmall,
 };
+
+export const Disabled = (args: TextAreaProps) => <TextArea {...args} />;
+
+Disabled.args = {
+  id: 'disabled text area id',
+  label: 'Text Area',
+  value: "Can't touch this",
+  disabled: true,
+};

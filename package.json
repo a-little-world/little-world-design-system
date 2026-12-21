@@ -15,7 +15,7 @@
     "clean": "turbo run clean",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "version-packages:preview": "changeset version --dry-run",
+    "version-packages:preview": "changeset status --verbose",
     "storybook:web": "turbo run storybook --filter=@a-little-world/little-world-design-system",
     "storybook:web:build": "turbo run build-storybook --filter=@a-little-world/little-world-design-system",
     "build:core": "pnpm --filter=@a-little-world/little-world-design-system-core build",

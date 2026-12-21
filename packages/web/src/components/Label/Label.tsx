@@ -3,8 +3,6 @@ import React from 'react';
 import styled, { css } from 'styled-components';
 
 import textParser from '../../utils/parser';
-import Button, { ButtonSizes, ButtonVariations } from '../Button/Button';
-import { QuestionIcon } from '../Icon';
 import { BODY_5_CSS } from '../Text/styles';
 import InfoPopover from '../Popover/InfoPopover';
 
@@ -23,10 +21,6 @@ const StyledLabel = styled(RadixLabel.Root)<{
     gap: ${theme.spacing.xxxsmall};
     align-items: center;
   `}
-`;
-
-const InfoPopoverTrigger = styled(Button)`
-  color: ${({ theme }) => theme.color.surface.bold};
 `;
 
 const RequiredIndicator = styled.span`
@@ -66,19 +60,7 @@ const Label: React.FC<LabelProps> = ({
     >
       {typeof children === 'string' ? textParser(children) : children}
       {required && <RequiredIndicator aria-hidden="true">*</RequiredIndicator>}
-      {tooltipText && (
-        <InfoPopover
-          trigger={
-            <InfoPopoverTrigger
-              variation={ButtonVariations.Icon}
-              size={ButtonSizes.Small}
-            >
-              <QuestionIcon label="questionIcon" />
-            </InfoPopoverTrigger>
-          }
-          text={tooltipText}
-        />
-      )}
+      {tooltipText && <InfoPopover text={tooltipText} />}
     </StyledLabel>
   );
 };

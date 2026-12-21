@@ -27,6 +27,7 @@ export {
 const Stepper: React.FC<StepperProps> = ({
   onSelectStep,
   activeStepIndex,
+  disabled,
   orientation = 'vertical',
   steps,
   size = 'medium',
@@ -47,6 +48,7 @@ const Stepper: React.FC<StepperProps> = ({
             key={step.id}
             as={isClickable ? 'button' : 'div'}
             onClick={isClickable ? () => onSelectStep(step.id) : undefined}
+            disabled={isClickable ? disabled : undefined}
             $isCompleted={isCompleted}
             $isActive={isActive}
             $orientation={orientation}

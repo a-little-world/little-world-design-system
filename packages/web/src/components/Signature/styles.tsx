@@ -1,5 +1,7 @@
 import styled from 'styled-components';
 
+import { DISABLED_CSS } from '../../utils/styles';
+
 export const SignatureWrapper = styled.div`
   display: inline-flex;
   flex-direction: column;
@@ -12,14 +14,19 @@ export const SignatureLabel = styled.p`
   color: ${({ theme }) => theme.color?.text?.secondary ?? '#6B7280'};
 `;
 
-export const SignatureCanvas = styled.canvas<{ $disabled: boolean }>`
+export const SignatureCanvas = styled.canvas<{
+  $backgroundColor?: string;
+  $disabled: boolean;
+}>`
   display: block;
   border: 1px solid ${({ theme }) => theme.color.border.subtle};
   border-radius: 6px;
-  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'crosshair')};
+  cursor: crosshair;
   touch-action: none;
-  opacity: ${({ $disabled }) => ($disabled ? 0.5 : 1)};
-  background: ${({ theme }) => theme.color?.surface?.primary ?? '#FFFFFF'};
+  background: ${({ $backgroundColor, theme }) =>
+    $backgroundColor ?? theme.color.surface.primary};
+
+  ${({ $disabled }) => $disabled && DISABLED_CSS}
 `;
 
 export const ClearButton = styled.button`

@@ -7,6 +7,17 @@ export const STICKER_SHADOW_CSS = css`
   filter: drop-shadow(0px 1px 3px rgb(0 0 0 / 22%));
 `;
 
+export const DISABLED_CSS = css`
+  background: ${({ theme }) => theme.color.surface.disabled};
+  border-color: ${({ theme }) => theme.color.border.disabled};
+  color: ${({ theme }) => theme.color.text.disabled};
+  cursor: not-allowed;
+
+  &::placeholder {
+    color: ${({ theme }) => theme.color.text.disabled};
+  }
+`;
+
 /** Resets visual effects that break in forced-colors mode. Apply to all buttons. */
 export const FORCED_COLORS_BUTTON_RESET_CSS = css`
   @media (forced-colors: active) {

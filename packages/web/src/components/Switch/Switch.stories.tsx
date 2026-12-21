@@ -25,3 +25,10 @@ export const CannotError = args => {
     </div>
   );
 };
+
+export const Disabled = () => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <Switch label="Off" labelInline disabled />
+    <Switch label="On" labelInline checked disabled />
+  </div>
+);

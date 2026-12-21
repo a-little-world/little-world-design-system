@@ -1,5 +1,6 @@
 import React, { KeyboardEvent, useCallback, useState } from 'react';
 import { useTheme } from 'styled-components';
+import { coreColors } from '@a-little-world/little-world-design-system-core';
 
 import { StarIcon } from '../Icon';
 import {
@@ -179,7 +180,7 @@ const StarRating = ({
                 label="background star"
                 width={size}
                 height={size}
-                color={theme.color.surface.disabled}
+                color={coreColors.gray45}
                 aria-hidden="true"
               />
 

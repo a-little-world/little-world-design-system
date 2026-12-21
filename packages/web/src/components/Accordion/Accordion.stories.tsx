@@ -161,3 +161,16 @@ WithCustomContent.args = {
     },
   ],
 };
+
+export const DisabledItem = () => (
+  <Accordion
+    items={[
+      { header: 'Available section', content: <Text>You can open this.</Text> },
+      {
+        header: 'Locked section',
+        content: <Text>This section is not available yet.</Text>,
+        disabled: true,
+      },
+    ]}
+  />
+);

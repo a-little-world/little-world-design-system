@@ -37,7 +37,7 @@ const getTypeColors = (
       };
     default:
       return {
-        background: theme.color.surface.subtle,
+        background: theme.color.surface.info,
         color: theme.color.text.info,
         borderColor: withBorder ? theme.color.border.info : 'transparent',
       };

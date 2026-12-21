@@ -1,5 +1,6 @@
 import { Range, Root, Thumb, Track } from '@radix-ui/react-slider';
 import styled from 'styled-components';
+import { coreColors } from '@a-little-world/little-world-design-system-core';
 
 export const SliderWrapper = styled.div``;
 
@@ -27,19 +28,29 @@ export const SliderRange = styled(Range)`
   background-color: ${props => props.theme.color.surface.bold};
   border-radius: 9999px;
   height: 100%;
+
+  &[data-disabled] {
+    background-color: ${props => props.theme.color.text.disabled};
+  }
 `;
 
 export const SliderThumb = styled(Thumb)`
   display: block;
   width: ${({ theme }) => theme.spacing.small};
   height: ${({ theme }) => theme.spacing.small};
-  background-color: ${({ theme }) => theme.color.surface.primary};
+  background-color: ${coreColors.white};
   border-radius: 10px;
   border: 1px solid ${props => props.theme.color.border.moderate};
 
-  &:hover {
-    background-color: ${props => props.theme.color.surface.primary};
+  &:hover:not([data-disabled]) {
+    background-color: ${coreColors.white};
     cursor: grab;
+  }
+
+  &[data-disabled] {
+    background-color: ${({ theme }) => theme.color.surface.disabled};
+    border-color: ${({ theme }) => theme.color.border.disabled};
+    cursor: not-allowed;
   }
 
   &:focus {

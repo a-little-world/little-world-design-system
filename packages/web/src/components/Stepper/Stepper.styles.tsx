@@ -48,6 +48,11 @@ export const StepItem = styled.div<{
       gap: ${theme.spacing.small};
     }
   `}
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
 `;
 
 export const StepCircleContainer = styled.div<{
