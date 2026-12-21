@@ -26,7 +26,7 @@ const StyledLabel = styled(RadixLabel.Root)<{
 `;
 
 const InfoPopoverTrigger = styled(Button)`
-  color: ${({ theme }) => theme.color.surface.bold};
+  color: ${({ theme }) => theme.color.surface.tooltip};
 `;
 
 const RequiredIndicator = styled.span`

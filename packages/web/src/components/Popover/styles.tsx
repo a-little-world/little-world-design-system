@@ -5,7 +5,6 @@ import {
   Root,
 } from '@radix-ui/react-popover';
 import styled, { css } from 'styled-components';
-import { coreColors } from '@a-little-world/little-world-design-system-core';
 
 import {
   appear,
@@ -73,7 +72,7 @@ export const StyledPopoverContent = styled(PopoverContent)<{
 
   ${({ $asTooltip, theme }) => css`
     background-color: ${$asTooltip
-      ? coreColors.blue40
+      ? theme.color.surface.tooltip
       : theme.color.surface.elevated};
     color: ${$asTooltip ? theme.color.text.button : theme.color.text.primary};
     padding-right: ${$asTooltip ? theme.spacing.medium : theme.spacing.small};
@@ -116,5 +115,5 @@ export const StyledPopoverArrow = styled(PopoverArrow)<{
   $asTooltip?: boolean;
 }>`
   fill: ${({ $asTooltip, theme }) =>
-    $asTooltip ? coreColors.blue40 : theme.color.surface.elevated};
+    $asTooltip ? theme.color.surface.tooltip : theme.color.surface.elevated};
 `;

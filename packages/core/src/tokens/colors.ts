@@ -48,6 +48,7 @@ export const colors = {
         confirm: coreColors.green20,
         reject: coreColors.red30,
         elevated: coreColors.white,
+        tooltip: coreColors.blue40,
       },
       text: {
         primary: coreColors.black,
@@ -68,6 +69,7 @@ export const colors = {
         bold: coreColors.black,
         disabled: coreColors.gray40,
         reversed: coreColors.white,
+        onBold: coreColors.black,
       },
       status: {
         info: coreColors.blue40,
@@ -128,6 +130,7 @@ export const colors = {
         confirm: coreColors.green40,
         reject: coreColors.red20,
         elevated: coreColors.gray50,
+        tooltip: coreColors.blue40,
       },
       text: {
         primary: coreColors.white10,
@@ -148,6 +151,7 @@ export const colors = {
         bold: coreColors.white10,
         disabled: coreColors.gray45,
         reversed: coreColors.black,
+        onBold: coreColors.black,
       },
       status: {
         info: coreColors.blue30,
