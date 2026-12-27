@@ -2,7 +2,7 @@ async page => {
   const ONLY_COMPONENTS = []; // e.g. ['Button', 'Link'], empty = all
   const OUT = '.playwright-mcp/shots';
   const STORYBOOK = 'http://localhost:6006';
-  const PARALLEL_TABS = 4;
+  const PARALLEL_TABS = 4; // max 5: Chrome allows 6 connections per host, hot reload holds one per tab
 
   const componentOf = story => story.title.replace('Screenshots/', '');
   const index = await (await fetch(`${STORYBOOK}/index.json`)).json();

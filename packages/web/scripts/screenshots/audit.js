@@ -2,7 +2,7 @@ async page => {
   const ONLY_COMPONENTS = []; // e.g. ['Button', 'Link'], empty = all
   const STORYBOOK = 'http://localhost:6006';
   const AXE = 'node_modules/.pnpm/node_modules/axe-core/axe.min.js';
-  const PARALLEL_TABS = 4;
+  const PARALLEL_TABS = 4; // max 5: Chrome allows 6 connections per host, hot reload holds one per tab
   // false positive: forwards focus into the open menu
   const RADIX_FOCUS_PROXY = 'nav span[aria-hidden="true"][tabindex="0"]';
 
