@@ -64,7 +64,7 @@ export const colors = {
         success: coreColors.green40,
         warning: coreColors.yellow50,
         info: coreColors.blue50,
-        accent: coreColors.blue30,
+        accent: coreColors.blue40,
         highlight: coreColors.orange30,
         bold: coreColors.black,
         disabled: coreColors.gray40,
