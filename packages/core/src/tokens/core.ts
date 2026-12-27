@@ -4,6 +4,7 @@ export const coreColors = {
   orange25: '#ffb652',
   orange30: '#F39224',
   orange40: '#db590b',
+  orange45: '#bd4700',
   orange50: '#9C2308',
   green10: '#c7ebd1',
   green20: '#92D050',
