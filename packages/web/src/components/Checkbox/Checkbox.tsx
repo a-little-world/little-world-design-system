@@ -70,11 +70,7 @@ export const CheckboxButton: React.FC<CheckboxProps> = ({
         <CheckIcon label="check icon" width={CheckboxIconDimensions[size]} />
       )}
     </NonInteractiveCheckbox>
-    {label && (
-      <StyledLabel htmlFor={id} inline>
-        {label}
-      </StyledLabel>
-    )}
+    {label && <StyledLabel inline>{label}</StyledLabel>}
   </CheckboxButtonContainer>
 );
 
