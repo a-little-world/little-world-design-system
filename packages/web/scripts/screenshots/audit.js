@@ -3,6 +3,8 @@ async page => {
   const STORYBOOK = 'http://localhost:6006';
   const AXE = 'node_modules/.pnpm/node_modules/axe-core/axe.min.js';
   const PARALLEL_TABS = 4;
+  // false positive: forwards focus into the open menu
+  const RADIX_FOCUS_PROXY = 'nav span[aria-hidden="true"][tabindex="0"]';
 
   const componentOf = story => story.title.replace('Screenshots/', '');
   const index = await (await fetch(`${STORYBOOK}/index.json`)).json();
@@ -16,9 +18,9 @@ async page => {
   const errors = [];
   const statesByViolation = {};
 
-  const findViolations = () =>
+  const findViolations = radixFocusProxy =>
     window.axe
-      .run(document.body, {
+      .run({ include: ['body'], exclude: [radixFocusProxy] }, {
         runOnly: {
           type: 'tag',
           values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
@@ -57,7 +59,7 @@ async page => {
 
         await tab.waitForTimeout(800); // transitions skew contrast results
         await tab.addScriptTag({ path: AXE });
-        for (const { rule, element } of await tab.evaluate(findViolations)) {
+        for (const { rule, element } of await tab.evaluate(findViolations, RADIX_FOCUS_PROXY)) {
           const violation = `${rule} | ${componentOf(story)} · ${story.name} | ${element}`;
           (statesByViolation[violation] ||= []).push(`${theme}-${state}`);
         }
