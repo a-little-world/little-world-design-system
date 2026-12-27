@@ -19,12 +19,14 @@ const config: StorybookConfig = {
     options: {},
   },
 
-  stories: [
-    '../src/components/**/*.stories.tsx',
-    '../src/components/**/*.mdx',
-    '../src/utils/*.mdx',
-    '../src/storybook/*.mdx',
-  ],
+  stories: process.env.SCREENSHOTS
+    ? ['../src/components/_screenshots/*.stories.tsx']
+    : [
+        '../src/components/!(_screenshots)/**/*.stories.tsx',
+        '../src/components/**/*.mdx',
+        '../src/utils/*.mdx',
+        '../src/storybook/*.mdx',
+      ],
 
   docs: {},
 

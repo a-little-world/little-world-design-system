@@ -38,3 +38,6 @@ storybook-static/
 # Native specific
 packages/native/testApp/
 packages/native/dist/
+
+# Playwright MCP snippets, break with a trailing semicolon
+packages/web/scripts/screenshots/*.js

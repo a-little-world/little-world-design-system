@@ -153,3 +153,6 @@ storybook-static/
 
 # Cursor
 .cursorrules
+
+.playwright-mcp/
+__pycache__/

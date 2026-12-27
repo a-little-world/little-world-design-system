@@ -102,6 +102,31 @@ cd packages/web
 pnpm run storybook
 ```
 
+### Component screenshots
+
+`src/components/_screenshots` has a story for every component variant. The scripts in `scripts/screenshots` capture them in light and dark mode, enabled and disabled. These stories are left out of the normal Storybook and the published package.
+
+Requires the [Playwright MCP](https://github.com/microsoft/playwright-mcp) (for the `.js` scripts) and ImageMagick (for the `.py` scripts, which use a macOS font path).
+
+1. Start the screenshot Storybook: `cd packages/web && pnpm run storybook:screenshots`
+2. Run `packages/web/scripts/screenshots/capture.js` with the Playwright MCP tool `browser_run_code_unsafe`. It writes to `.playwright-mcp/shots`. Set `ONLY_COMPONENTS` in the script to capture only some components.
+3. From the root of the monorepo, combine the states of each variant into one image:
+   ```bash
+   python3 packages/web/scripts/screenshots/combine.py .playwright-mcp/shots .playwright-mcp/combined
+   ```
+
+To see what a change affects, capture before and after it and compare. Unchanged variants are skipped:
+
+```bash
+mv .playwright-mcp/shots .playwright-mcp/shots-before
+# make the change, then run capture.js again
+python3 packages/web/scripts/screenshots/compare.py .playwright-mcp/shots-before .playwright-mcp/shots .playwright-mcp/compared
+```
+
+`audit.js` runs the same way as `capture.js` and returns the WCAG A/AA violations of every variant.
+
+When adding a component or variant, add a story to `_screenshots` that wraps it in `Frame`. Pass `hasDisabledState={false}` if it can't be disabled, and `capture="viewport"` if it renders outside the frame, such as modals and popovers.
+
 ## Building
 
 ```bash
