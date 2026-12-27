@@ -53,6 +53,7 @@ export const MessageBox = ({ disabled }) => (
     <TextArea
       id="ta-message-placeholder"
       size={TextAreaSize.Xsmall}
+      aria-label="Message"
       expandable
       placeholder="Write a message"
       disabled={disabled}
@@ -60,6 +61,7 @@ export const MessageBox = ({ disabled }) => (
     <TextArea
       id="ta-message-value"
       size={TextAreaSize.Xsmall}
+      aria-label="Message"
       expandable
       value="Hi! Are you free for a call tomorrow?"
       onChange={noop}
