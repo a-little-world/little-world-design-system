@@ -8,7 +8,7 @@ import {
   InputHeight,
   InputWidth,
 } from '@a-little-world/little-world-design-system-core';
-import { pixelate } from '../../utils/styles';
+import { DISABLED_CSS, pixelate } from '../../utils/styles';
 
 export const InputWrapper = styled.div<{ $width: InputWidth }>`
   display: flex;
@@ -37,6 +37,10 @@ export const INPUT_CSS = css<{ $height?: InputHeight }>`
   font-size: 1rem;
   height: unset;
   line-height: 1.25;
+
+  &:disabled {
+    ${DISABLED_CSS}
+  }
 `;
 
 export const Input = styled.input<{

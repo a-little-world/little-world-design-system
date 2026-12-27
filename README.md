@@ -186,7 +186,7 @@ This will show you:
 
 - Which packages will be versioned
 - What the new versions will be
-- What changes will be included
+- Which changeset files each bump comes from
 
 **Workflow for Safe Releases:**
 

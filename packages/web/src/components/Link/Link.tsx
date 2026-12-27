@@ -25,6 +25,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       children,
       className,
       color,
+      disabled,
       href,
       onClick,
       state,
@@ -47,7 +48,11 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
         $active={active}
         $backgroundColor={backgroundColor}
         $color={color}
-        onClick={onClick}
+        onClick={
+          disabled ? (e: React.MouseEvent) => e.preventDefault() : onClick
+        }
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
         $buttonAppearance={buttonAppearance}
         $size={buttonSize}
         state={state}

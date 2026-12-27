@@ -49,7 +49,7 @@ export const getPopoverContentStyles = ({
       shadowRadius: 20,
       elevation: 6, // android
       backgroundColor: asToolTip
-        ? theme.color.surface.bold
+        ? theme.color.surface.tooltip
         : theme.color.surface.primary,
       paddingRight: asToolTip ? theme.spacing.medium : theme.spacing.small,
       ...(extraPaddingTop && {
@@ -72,7 +72,7 @@ export const getPopoverCloseStyles = ({
       right: theme.spacing.xsmall,
       width: 12,
       height: 12,
-      color: asToolTip ? theme.color.text.reversed : theme.color.text.primary,
+      color: asToolTip ? theme.color.text.button : theme.color.text.primary,
     },
   });
 
@@ -85,7 +85,7 @@ export const getPopoverArrowStyles = ({
 }) => ({
   arrow: {
     backgroundColor: asToolTip
-      ? theme.color.surface.bold
+      ? theme.color.surface.tooltip
       : theme.color.surface.primary,
   },
 });

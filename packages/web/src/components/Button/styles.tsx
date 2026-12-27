@@ -386,6 +386,10 @@ export const StyledButton = styled.button<{
           ${ICON_DIMENSIONS}
         }
 
+        &:disabled {
+          background: transparent;
+        }
+
         ${FORCED_COLORS_ICON_BUTTON_CSS}
       `;
     }

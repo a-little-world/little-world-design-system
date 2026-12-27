@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 
 import Button, { ButtonVariations } from '../Button/Button';
-import { DotsIcon, QuestionIcon } from '../Icon';
+import { DotsIcon } from '../Icon';
 import Modal from '../Modal/Modal';
 import Popover from './Popover';
 import InfoPopover from './InfoPopover';
@@ -62,16 +62,7 @@ export const Default = ({ children, ...args }) => {
 };
 
 export const InfoPopoverComponent = args => {
-  return (
-    <InfoPopover
-      trigger={
-        <Button variation={ButtonVariations.Icon}>
-          <QuestionIcon label="questionIcon" />
-        </Button>
-      }
-      {...args}
-    />
-  );
+  return <InfoPopover {...args} />;
 };
 
 export const InModal = ({ children, ...args }) => {

@@ -1,5 +1,18 @@
 # @a-little-world/little-world-design-system-native
 
+## 0.12.2
+
+### Patch Changes
+
+- ToolTip: uses the darker `surface.tooltip` blue with light text, matching web, so its text meets WCAG AA.
+- StatusMessage: Info uses `surface.info` as its background, so it follows the dark theme. No change in light mode.
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @a-little-world/little-world-design-system-core@1.22.0
+
 ## 0.12.1
 
 ### Patch Changes

@@ -2,6 +2,7 @@ import styled, { css } from 'styled-components';
 
 import { INPUT_ERROR_CSS } from '../InputError/InputError';
 import Text from '../Text/Text';
+import { DISABLED_CSS } from '../../utils/styles';
 import {
   TextAreaDimensions,
   TextAreaSize,
@@ -39,6 +40,10 @@ export const Area = styled.textarea<{
   margin-bottom: ${({ theme, readOnly }) =>
     readOnly ? 0 : theme.spacing.xxxxsmall};
   resize: none;
+
+  &:disabled {
+    ${DISABLED_CSS}
+  }
 
   ${({ $expandable, $size }) =>
     $expandable &&

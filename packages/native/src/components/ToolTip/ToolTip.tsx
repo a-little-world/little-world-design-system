@@ -45,7 +45,7 @@ const ToolTip: React.FC<Props> = ({
       width={PopoverSizes.Large}
       // {...rest}
     >
-      <Text color={theme.color.text.reversed} type={TextTypes.Body5}>
+      <Text color={theme.color.text.button} type={TextTypes.Body5}>
         {text}
       </Text>
     </Popover>

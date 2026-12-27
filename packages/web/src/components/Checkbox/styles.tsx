@@ -6,7 +6,7 @@ import * as Checkbox from '@radix-ui/react-checkbox';
 import styled, { css, keyframes } from 'styled-components';
 
 import Label from '../Label/Label';
-import { pixelate } from '../../utils/styles';
+import { DISABLED_CSS, pixelate } from '../../utils/styles';
 
 const checkmarkAnimation = keyframes`
   0% {
@@ -41,6 +41,7 @@ export const CheckboxButtonContainer = styled(Checkbox.Root)<{
       return theme.color.border.subtle;
     }};
   border-radius: ${({ theme }) => theme.radius.xxsmall};
+  color: ${({ theme }) => theme.color.text.primary};
   background: ${({ checked, $hasError, theme }) => {
     if (checked) {
       return $hasError ? theme.color.surface.error : theme.color.surface.accent;
@@ -51,6 +52,19 @@ export const CheckboxButtonContainer = styled(Checkbox.Root)<{
   label {
     cursor: pointer;
   }
+
+  &:disabled {
+    ${DISABLED_CSS}
+
+    > div {
+      ${DISABLED_CSS}
+    }
+
+    label {
+      color: ${({ theme }) => theme.color.text.disabled};
+      cursor: not-allowed;
+    }
+  }
 `;
 
 export const CheckboxContainer = styled.div<{ $readOnly?: boolean }>`
@@ -58,6 +72,15 @@ export const CheckboxContainer = styled.div<{ $readOnly?: boolean }>`
   align-items: center;
   margin: ${({ theme }) => theme.spacing.xxxxsmall} 0;
   cursor: ${({ $readOnly }) => ($readOnly ? 'default' : 'pointer')};
+
+  &:has(button:disabled) {
+    cursor: not-allowed;
+
+    label {
+      color: ${({ theme }) => theme.color.text.disabled};
+      cursor: not-allowed;
+    }
+  }
 `;
 
 const CHECKBOX_STYLES = css<{
@@ -98,6 +121,10 @@ export const CheckboxRoot = styled(Checkbox.Root)<{
 }>`
   cursor: pointer;
   ${CHECKBOX_STYLES}
+
+  &:disabled {
+    ${DISABLED_CSS}
+  }
 `;
 
 export const NonInteractiveCheckbox = styled.div<{

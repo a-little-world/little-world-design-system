@@ -145,7 +145,7 @@ export const StyledCheckbox = styled(Checkbox)<{
   ${({ $highlight, theme }) =>
     $highlight &&
     css`
-      background: ${theme.color.surface.accent};
+      background: ${theme.color.surface.message};
     `};
 `;
 
@@ -172,7 +172,7 @@ export const Square = styled.div`
   ${({ theme }) => css`
     width: 20px;
     height: 16px;
-    background: ${theme.color.surface.accent};
+    background: ${theme.color.surface.message};
     border: 1px solid ${theme.color.border.contrast};
   `};
 `;

@@ -1,5 +1,5 @@
 import * as RadixSwitch from '@radix-ui/react-switch';
-import React from 'react';
+import React, { useId } from 'react';
 
 import InputError from '../InputError/InputError';
 import Label from '../Label/Label';
@@ -42,57 +42,62 @@ const Switch: React.FC<Props> = ({
   required,
   value,
   ...rest
-}: Props) => (
-  <SwitchWrapper
-    className={className}
-    $fullWidth={fullWidth}
-    $labelInline={labelInline}
-    $labelAndDescription={Boolean(label && description)}
-  >
-    {(label || description) && (
-      <LabelContainer $inline={labelInline} $cannotError={cannotError}>
-        {label && (
-          <Label
-            bold={labelBold}
-            htmlFor={label}
-            tooltipText={labelTooltip}
-            marginBottom="0"
-            required={required}
-          >
-            {label}
-          </Label>
-        )}
-        {description && <Text>{description}</Text>}
-      </LabelContainer>
-    )}
+}: Props) => {
+  const generatedId = useId();
+  const switchId = id ?? generatedId;
 
-    <SwitchContainer>
-      <SwitchRoot
-        ref={inputRef}
-        id={id}
-        checked={checked}
-        value={value}
-        name={label}
-        required={required}
-        onCheckedChange={onCheckedChange}
-        $hasError={Boolean(error)}
-        aria-invalid={Boolean(error) || undefined}
-        aria-describedby={error && id ? `${id}-error` : undefined}
-        {...rest}
-      >
-        <SwitchThumb />
-      </SwitchRoot>
-      {!cannotError && (
-        <InputError
-          id={id ? `${id}-error` : undefined}
-          visible={Boolean(error)}
-          textAlign="left"
-        >
-          {error}
-        </InputError>
+  return (
+    <SwitchWrapper
+      className={className}
+      $fullWidth={fullWidth}
+      $labelInline={labelInline}
+      $labelAndDescription={Boolean(label && description)}
+    >
+      {(label || description) && (
+        <LabelContainer $inline={labelInline} $cannotError={cannotError}>
+          {label && (
+            <Label
+              bold={labelBold}
+              htmlFor={switchId}
+              tooltipText={labelTooltip}
+              marginBottom="0"
+              required={required}
+            >
+              {label}
+            </Label>
+          )}
+          {description && <Text>{description}</Text>}
+        </LabelContainer>
       )}
-    </SwitchContainer>
-  </SwitchWrapper>
-);
+
+      <SwitchContainer>
+        <SwitchRoot
+          ref={inputRef}
+          id={switchId}
+          checked={checked}
+          value={value}
+          name={label}
+          required={required}
+          onCheckedChange={onCheckedChange}
+          $hasError={Boolean(error)}
+          aria-invalid={Boolean(error) || undefined}
+          aria-describedby={error && id ? `${id}-error` : undefined}
+          {...rest}
+        >
+          <SwitchThumb />
+        </SwitchRoot>
+        {!cannotError && (
+          <InputError
+            id={id ? `${id}-error` : undefined}
+            visible={Boolean(error)}
+            textAlign="left"
+          >
+            {error}
+          </InputError>
+        )}
+      </SwitchContainer>
+    </SwitchWrapper>
+  );
+};
 
 export default Switch;

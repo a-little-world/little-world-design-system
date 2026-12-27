@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useTheme } from 'styled-components';
 import { SignatureProps } from '@a-little-world/little-world-design-system-core';
 import {
   SignatureWrapper,
@@ -9,12 +10,41 @@ import {
 
 export { SignatureProps };
 
+const EXPORT_STROKE_COLOR = '#111827';
+const EXPORT_BACKGROUND_COLOR = '#FFFFFF';
+
+// recolors the ink, keeping its alpha
+const tint = (ctx: CanvasRenderingContext2D, color: string) => {
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  ctx.globalCompositeOperation = 'source-over';
+};
+
+const toExportDataUrl = (
+  canvas: HTMLCanvasElement,
+  strokeColor: string,
+  backgroundColor: string,
+) => {
+  const exportCanvas = document.createElement('canvas');
+  exportCanvas.width = canvas.width;
+  exportCanvas.height = canvas.height;
+  const ctx = exportCanvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.drawImage(canvas, 0, 0);
+  tint(ctx, strokeColor);
+  ctx.globalCompositeOperation = 'destination-over';
+  ctx.fillStyle = backgroundColor;
+  ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+  return exportCanvas.toDataURL('image/png');
+};
+
 const Signature: React.FC<SignatureProps> = ({
   width = 400,
   height = 200,
-  strokeColor = '#111827',
+  strokeColor,
   strokeWidth = 2,
-  backgroundColor = '#FFFFFF',
+  backgroundColor,
   disabled = false,
   onChange,
   onClear,
@@ -29,6 +59,10 @@ const Signature: React.FC<SignatureProps> = ({
   const mountedRef = useRef(false);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
+  const theme = useTheme();
+  const inkColor = disabled
+    ? theme.color.text.disabled
+    : (strokeColor ?? theme.color.text.primary);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -36,8 +70,7 @@ const Signature: React.FC<SignatureProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctxRef.current = ctx;
-    ctx.fillStyle = backgroundColor;
-    ctx.fillRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     if (mountedRef.current) {
@@ -45,7 +78,11 @@ const Signature: React.FC<SignatureProps> = ({
       onChangeRef.current?.(null);
     }
     mountedRef.current = true;
-  }, [width, height, backgroundColor]);
+  }, [width, height]);
+
+  useEffect(() => {
+    if (ctxRef.current) tint(ctxRef.current, inkColor);
+  }, [inkColor]);
 
   const getPos = useCallback(
     (e: React.MouseEvent | React.TouchEvent) => {
@@ -91,13 +128,13 @@ const Signature: React.FC<SignatureProps> = ({
       e.preventDefault();
       const ctx = ctxRef.current;
       if (!ctx) return;
-      ctx.strokeStyle = strokeColor;
+      ctx.strokeStyle = inkColor;
       ctx.lineWidth = strokeWidth;
       const { x, y } = getPos(e);
       ctx.lineTo(x, y);
       ctx.stroke();
     },
-    [isDrawing, disabled, strokeColor, strokeWidth, getPos],
+    [isDrawing, disabled, inkColor, strokeWidth, getPos],
   );
 
   const stopDraw = useCallback(() => {
@@ -106,15 +143,20 @@ const Signature: React.FC<SignatureProps> = ({
     setIsEmpty(false);
     const canvas = canvasRef.current;
     if (!canvas) return;
-    onChange?.(canvas.toDataURL('image/png'));
-  }, [isDrawing, onChange]);
+    onChange?.(
+      toExportDataUrl(
+        canvas,
+        strokeColor ?? EXPORT_STROKE_COLOR,
+        backgroundColor ?? EXPORT_BACKGROUND_COLOR,
+      ),
+    );
+  }, [isDrawing, onChange, strokeColor, backgroundColor]);
 
   const clear = () => {
     const canvas = canvasRef.current;
     const ctx = ctxRef.current;
     if (!canvas || !ctx) return;
-    ctx.fillStyle = backgroundColor;
-    ctx.fillRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height);
     setIsEmpty(true);
     onChange?.(null);
     onClear?.();
@@ -129,6 +171,7 @@ const Signature: React.FC<SignatureProps> = ({
         height={height}
         aria-labelledby={labelId}
         role="img"
+        $backgroundColor={backgroundColor}
         $disabled={disabled}
         onMouseDown={startDraw}
         onMouseMove={draw}

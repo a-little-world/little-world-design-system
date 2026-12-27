@@ -4,6 +4,7 @@ import { TextTypes } from './Text';
 
 export interface AccordionItemProps {
   content: string | ReactNode;
+  disabled?: boolean;
   header: string;
 }
 

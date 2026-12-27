@@ -37,8 +37,8 @@ const Accordion: React.FC<AccordionProps> = ({
       collapsible
       defaultValue={defaultValue}
     >
-      {items.map(({ content, header }) => (
-        <AccordionItem value={header} key={header}>
+      {items.map(({ content, disabled, header }) => (
+        <AccordionItem value={header} key={header} disabled={disabled}>
           <AccordionHeader id={header}>
             <AccordionTrigger>
               <Text type={headerType || TextTypes.Heading6} color={headerColor}>

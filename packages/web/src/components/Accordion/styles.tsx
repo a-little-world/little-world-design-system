@@ -68,6 +68,7 @@ export const AccordionTrigger = styled(Accordion.Trigger)`
   align-items: flex-start;
   justify-content: space-between;
   background: none;
+  color: ${({ theme }) => theme.color.text.primary};
   padding: ${({ theme }) => theme.spacing.xxsmall} 0;
   padding-bottom: ${({ theme }) => theme.spacing.small};
   gap: ${({ theme }) => theme.spacing.small};
@@ -77,5 +78,10 @@ export const AccordionTrigger = styled(Accordion.Trigger)`
 
   &[data-state='open'] ${TriggerIcon} {
     transform: rotate(180deg);
+  }
+
+  &:disabled {
+    color: ${({ theme }) => theme.color.text.disabled};
+    cursor: not-allowed;
   }
 `;

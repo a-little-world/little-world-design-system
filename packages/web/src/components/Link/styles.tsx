@@ -4,6 +4,7 @@ import styled, { css } from 'styled-components';
 import { ButtonAppearance, ButtonSizes } from '../Button/Button';
 import { PrimaryButtonCss, SecondaryButtonCss } from '../Button/styles';
 import { StyledElement } from '../Text/styles';
+import { DISABLED_CSS } from '../../utils/styles';
 
 export const LINK_HOVER_CSS = css`
   transition: all 0.3s ease-in-out;
@@ -47,6 +48,10 @@ const LINK_CSS = css<{
           box-sizing: border-box;
           align-items: center;
           justify-content: center;
+
+          &[aria-disabled='true'] {
+            ${DISABLED_CSS}
+          }
         `
       : css`
           color: ${$color || theme.color.text.link};
@@ -61,7 +66,15 @@ const LINK_CSS = css<{
               width: 100%;
             }
           }
+
+          &[aria-disabled='true'] {
+            color: ${theme.color.text.disabled};
+          }
         `}
+
+  &[aria-disabled='true'] {
+    pointer-events: none;
+  }
 `;
 
 export const RouterLink = styled(Link)<{

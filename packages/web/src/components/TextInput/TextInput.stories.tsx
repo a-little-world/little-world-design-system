@@ -52,3 +52,21 @@ Default.args = {
   label: 'Text Input',
   type: 'text',
 };
+
+export const Disabled = () => (
+  <>
+    <TextInput
+      id="disabled-text-input"
+      label="Text Input"
+      defaultValue="Can't touch this"
+      disabled
+    />
+    <TextInput
+      id="disabled-tel-input"
+      label="Telephone"
+      type="tel"
+      defaultValue="49123456789"
+      disabled
+    />
+  </>
+);

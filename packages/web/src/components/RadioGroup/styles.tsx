@@ -1,6 +1,8 @@
 import * as RadioGroup from '@radix-ui/react-radio-group';
 import styled, { css } from 'styled-components';
 
+import { DISABLED_CSS } from '../../utils/styles';
+
 const ITEM_WIDTH = '13px';
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal';
@@ -87,9 +89,17 @@ export const PillItem = styled(RadioGroup.Item)<{
       $hasError ? theme.color.border.error : theme.color.border.selected};
   }
 
-  &:hover {
+  &:hover:not(:disabled) {
     filter: brightness(0.97);
     transition: filter 0.2s ease-in-out;
+  }
+
+  &:disabled {
+    ${DISABLED_CSS}
+  }
+
+  &:disabled[data-state='checked'] {
+    border-color: ${({ theme }) => theme.color.border.moderate};
   }
 `;
 
@@ -108,11 +118,20 @@ export const RadioGroupItem = styled(RadioGroup.Item)<{ $hasError: boolean }>`
       ${({ $hasError, theme }) =>
         $hasError ? theme.color.border.error : '#eeb612'};
   }
+
+  &:disabled {
+    ${DISABLED_CSS}
+  }
 `;
 
 export const ItemContainer = styled.div`
   display: flex;
   align-items: center;
+
+  &:has(button:disabled) label {
+    color: ${({ theme }) => theme.color.text.disabled};
+    cursor: not-allowed;
+  }
 `;
 
 export const RadioGroupIndicator = styled(RadioGroup.Indicator)`
@@ -130,5 +149,9 @@ export const RadioGroupIndicator = styled(RadioGroup.Indicator)`
     height: 9px;
     border-radius: 50%;
     background-color: ${({ theme }) => theme.color.text.primary};
+  }
+
+  &[data-disabled]::after {
+    background-color: ${({ theme }) => theme.color.text.disabled};
   }
 `;

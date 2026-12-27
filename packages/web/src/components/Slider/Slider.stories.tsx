@@ -25,3 +25,11 @@ Default.args = {
     'I am a pro',
   ],
 };
+
+export const Disabled = args => <Slider {...args} />;
+
+Disabled.args = {
+  ...Default.args,
+  defaultValue: [2],
+  disabled: true,
+};

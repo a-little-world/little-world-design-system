@@ -51,6 +51,7 @@ export interface Colors {
     confirm: string;
     reject: string;
     elevated: string;
+    tooltip: string;
   };
   text: {
     primary: string;
@@ -71,6 +72,7 @@ export interface Colors {
     bold: string;
     disabled: string;
     reversed: string;
+    onBold: string;
   };
   status: {
     info: string;

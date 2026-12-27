@@ -104,6 +104,7 @@ const TextInput: React.FC<Props> = ({
           <TelephoneInput
             country="de"
             onlyCountries={onlyCountries}
+            disabled={inputProps.disabled}
             disableDropdown={onlyCountries?.length === 1}
             onChange={handleTelephoneChange}
             inputProps={{
@@ -138,16 +139,17 @@ const TextInput: React.FC<Props> = ({
             type="button"
             variation={ButtonVariations.Icon}
             onClick={handlePasswordVisibilityToggle}
+            disabled={inputProps.disabled}
           >
             {showPassword ? (
               <EyeClosedIcon
-                label="show password"
+                label="hide password"
                 width={PASSWORD_TOGGLE_ICON_SIZE}
                 height={PASSWORD_TOGGLE_ICON_SIZE}
               />
             ) : (
               <EyeOpenIcon
-                label="hide password"
+                label="show password"
                 width={PASSWORD_TOGGLE_ICON_SIZE}
                 height={PASSWORD_TOGGLE_ICON_SIZE}
               />

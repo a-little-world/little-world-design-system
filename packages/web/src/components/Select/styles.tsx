@@ -70,6 +70,10 @@ export const SelectTrigger = styled(Select.Trigger)<{
         background-color: ${({ theme }) => theme.color.surface.disabled};
         color: ${({ theme }) => theme.color.text.disabled};
         cursor: not-allowed;
+
+        svg {
+          color: ${({ theme }) => theme.color.text.disabled};
+        }
       }
     `}
   ${({ $hasError }) => $hasError && INPUT_ERROR_CSS}

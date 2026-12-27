@@ -72,9 +72,9 @@ export const StyledPopoverContent = styled(PopoverContent)<{
 
   ${({ $asTooltip, theme }) => css`
     background-color: ${$asTooltip
-      ? theme.color.surface.bold
+      ? theme.color.surface.tooltip
       : theme.color.surface.elevated};
-    color: ${$asTooltip ? theme.color.text.reversed : theme.color.text.primary};
+    color: ${$asTooltip ? theme.color.text.button : theme.color.text.primary};
     padding-right: ${$asTooltip ? theme.spacing.medium : theme.spacing.small};
   `}
     
@@ -108,12 +108,12 @@ export const StyledPopoverClose = styled(PopoverClose)<{
   top: ${({ theme }) => theme.spacing.xsmall};
   right: ${({ theme }) => theme.spacing.xsmall};
   color: ${({ $asTooltip, theme }) =>
-    $asTooltip ? theme.color.text.reversed : theme.color.text.primary};
+    $asTooltip ? theme.color.text.button : theme.color.text.primary};
 `;
 
 export const StyledPopoverArrow = styled(PopoverArrow)<{
   $asTooltip?: boolean;
 }>`
   fill: ${({ $asTooltip, theme }) =>
-    $asTooltip ? theme.color.surface.bold : theme.color.surface.elevated};
+    $asTooltip ? theme.color.surface.tooltip : theme.color.surface.elevated};
 `;
