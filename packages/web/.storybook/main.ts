@@ -19,14 +19,15 @@ const config: StorybookConfig = {
     options: {},
   },
 
-  stories: process.env.SCREENSHOTS
-    ? ['../src/components/_screenshots/*.stories.tsx']
-    : [
-        '../src/components/!(_screenshots)/**/*.stories.tsx',
-        '../src/components/**/*.mdx',
-        '../src/utils/*.mdx',
-        '../src/storybook/*.mdx',
-      ],
+  stories:
+    process.env.npm_lifecycle_event === 'storybook:screenshots'
+      ? ['../src/components/_screenshots/*.stories.tsx']
+      : [
+          '../src/components/!(_screenshots)/**/*.stories.tsx',
+          '../src/components/**/*.mdx',
+          '../src/utils/*.mdx',
+          '../src/storybook/*.mdx',
+        ],
 
   docs: {},
 

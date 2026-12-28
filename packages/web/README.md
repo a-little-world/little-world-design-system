@@ -106,7 +106,7 @@ pnpm run storybook
 
 `src/components/_screenshots` has a story for every component variant. The scripts in `scripts/screenshots` capture them in light and dark mode, enabled and disabled. These stories are left out of the normal Storybook and the published package.
 
-Requires the [Playwright MCP](https://github.com/microsoft/playwright-mcp) (for the `.js` scripts) and ImageMagick (for the `.py` scripts, which use a macOS font path).
+Requires the [Playwright MCP](https://github.com/microsoft/playwright-mcp) (for the `.js` scripts), and Python 3 and [ImageMagick](https://imagemagick.org/script/download.php) (for the `.py` scripts). On Windows, use ImageMagick 7 and run the `.py` scripts with `python` instead of `python3`.
 
 1. Start the screenshot Storybook: `cd packages/web && pnpm run storybook:screenshots`
 2. Run `packages/web/scripts/screenshots/capture.js` with the Playwright MCP tool `browser_run_code_unsafe`. It writes to `.playwright-mcp/shots`. Set `ONLY_COMPONENTS` in the script to capture only some components.

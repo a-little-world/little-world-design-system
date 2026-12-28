@@ -1,9 +1,18 @@
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-FONT = '/System/Library/Fonts/Supplemental/Arial.ttf'
-MONTAGE = ['magick', 'montage', '-font', FONT, '-background', 'white']
+PACKAGES_DIR = Path(__file__).resolve().parents[3]
+FONT = str(PACKAGES_DIR / 'core/src/fonts/DMSans-Variable.ttf')
+
+
+def imagemagick(tool):
+    # ImageMagick 6 (e.g. Ubuntu 24.04) has no magick command
+    return ['magick', tool] if shutil.which('magick') else [tool]
+
+
+MONTAGE = [*imagemagick('montage'), '-font', FONT, '-background', 'white']
 
 
 def list_stories(shots_dir):

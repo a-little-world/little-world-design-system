@@ -3,7 +3,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from combine import FONT, MONTAGE, combine_states, list_stories, output_name, title_of
+from combine import MONTAGE, combine_states, imagemagick, list_stories, output_name, title_of
 
 ANTIALIASING_NOISE = 2
 
@@ -20,7 +20,7 @@ def is_same_image(before, after):
     if image_size(before) != image_size(after):
         return False
     result = subprocess.run(
-        ['magick', 'compare', '-metric', 'AE', '-fuzz', '1%', str(before), str(after), 'null:'],
+        [*imagemagick('compare'), '-metric', 'AE', '-fuzz', '1%', str(before), str(after), 'null:'],
         capture_output=True, text=True,
     )
     if result.returncode > 1:
@@ -30,15 +30,15 @@ def is_same_image(before, after):
 
 def image_size(path):
     return subprocess.run(
-        ['magick', 'identify', '-format', '%wx%h', str(path)],
+        [*imagemagick('identify'), '-format', '%wx%h', str(path)],
         check=True, capture_output=True, text=True,
     ).stdout
 
 
 def placeholder(text, output_path):
     subprocess.run(
-        ['magick', '-size', '200x60', 'xc:white', '-font', FONT, '-pointsize', '14',
-         '-gravity', 'center', '-annotate', '0', text, str(output_path)],
+        [*MONTAGE, '-pointsize', '14', '-geometry', '+0+0', '-size', '200x30',
+         '-label', text, 'xc:white', str(output_path)],
         check=True,
     )
 
