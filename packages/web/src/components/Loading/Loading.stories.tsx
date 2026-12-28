@@ -15,10 +15,6 @@ export const Default = args => (
   </div>
 );
 
-Default.args = {
-  href: 'www.little-world.com',
-};
-
 export const Logo = args => (
   <div>
     <Loading {...args} type={LoadingType.Logo} size={LoadingSizes.XXLarge} />

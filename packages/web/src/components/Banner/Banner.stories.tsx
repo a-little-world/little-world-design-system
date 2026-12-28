@@ -13,7 +13,6 @@ const baseArgs = {
   title: 'Helping young people stay connected',
   description:
     'Use the Little World community to keep conversations going and discover new activities together.',
-  textColor: '#ffffff',
   primaryCtaText: 'Open dashboard',
   primaryCtaUrl: '/dashboard',
   secondaryCtaText: 'Learn more',
@@ -27,15 +26,10 @@ export const Small = args => <Banner {...args} />;
 Small.args = {
   ...baseArgs,
   type: BannerTypes.Small,
-  background: '#5d66ef',
-  primaryCtaHasBorder: true,
 };
 
 export const Large = args => <Banner {...args} />;
 Large.args = {
   ...baseArgs,
   type: BannerTypes.Large,
-  background:
-    'linear-gradient(135deg, rgba(85,81,219,1) 0%, rgba(94,178,220,1) 100%)',
-  primaryCtaHasBorder: false,
 };
