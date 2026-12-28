@@ -18,5 +18,4 @@ export const Default = (args: LoadingBaseProps) => (
 
 Default.args = {
   size: 'small',
-  color: '#000000',
 };

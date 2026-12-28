@@ -78,10 +78,6 @@ export const ButtonCircle = args => (
   </View>
 );
 
-ButtonCircle.args = {
-  color: '#007AFF',
-};
-
 export const ButtonIcon = args => (
   <View style={{ flexDirection: 'row', gap: tokens.spacing.large }}>
     <Button variation={ButtonVariations.Icon} color={args.color}>
@@ -110,10 +106,6 @@ export const ButtonIcon = args => (
     </Button>
   </View>
 );
-
-ButtonIcon.args = {
-  color: '#000',
-};
 
 export const ButtonInline = args => (
   <View>

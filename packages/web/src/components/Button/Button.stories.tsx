@@ -106,8 +106,6 @@ export const ButtonIcon = args => (
   </div>
 );
 
-ButtonIcon.args = { color: '#000' };
-
 const StyledSpan = styled(Text)`
   margin-right: ${tokensPixelated.spacing.xxsmall};
 `;
