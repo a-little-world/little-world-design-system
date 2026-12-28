@@ -188,7 +188,11 @@ if (installTestApp) {
   }
 
   copyToDirectory(TEST_APP_DIR, stableTarballs);
-  run('pnpm install --ignore-workspace', TEST_APP_DIR);
+  // `add`, since `install` skips changed tarballs
+  const testAppTarballs = PROFILES.native
+    .map((key) => `file:${PACKAGES[key].tarballBase}.tgz`)
+    .join(' ');
+  run(`pnpm add --ignore-workspace ${testAppTarballs}`, TEST_APP_DIR);
 }
 
 const relativeOutDir = path.relative(ROOT, OUT_DIR);

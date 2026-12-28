@@ -10,7 +10,7 @@
   ],
   "license": "MIT",
   "scripts": {
-    "build": "rimraf dist && rollup -c --bundleConfigAsCjs && node prepare-package.js",
+    "build": "rimraf dist && rollup -c --bundleConfigAsCjs --forceExit && node prepare-package.js",
     "build:types": "tsc --emitDeclarationOnly",
     "lint": "eslint src --ext .ts,.tsx",
     "lint:fix": "eslint src --ext .ts,.tsx --fix",
