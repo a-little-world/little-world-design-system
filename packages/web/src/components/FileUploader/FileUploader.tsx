@@ -210,7 +210,7 @@ const FileUploader: React.FC<FileUploaderProps> = ({
   const pickFilesButton = canPickFiles && (
     <Button
       appearance={ButtonAppearance.Secondary}
-      color={theme.color.text.link}
+      backgroundColor={theme.color.surface.primary}
       size={ButtonSizes.Small}
       onClick={e => {
         e.stopPropagation();
