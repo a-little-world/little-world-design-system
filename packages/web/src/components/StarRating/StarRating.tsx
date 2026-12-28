@@ -7,6 +7,7 @@ import {
   Rating,
   RatingContainer,
   StarContainer,
+  StarOutline,
   StarOverlay,
   Stars,
   TextRating,
@@ -58,6 +59,7 @@ const StarRating = ({
   const [hoverRating, setHoverRating] = useState(0);
   const [focusedStar, setFocusedStar] = useState<number | null>(null);
   const theme = useTheme();
+  const fillColor = color || theme.color.surface.selected;
   const ratingIncrement = enableHalfRatings ? 0.5 : 1;
 
   const handleMouseMove = (
@@ -175,12 +177,11 @@ const StarRating = ({
               name={name}
               type="button"
             >
-              {/* Background star */}
-              <StarIcon
+              <StarOutline
                 label="background star"
                 width={size}
                 height={size}
-                color={coreColors.gray45}
+                color={fillAmount ? fillColor : coreColors.gray45}
                 aria-hidden="true"
               />
 
@@ -190,7 +191,7 @@ const StarRating = ({
                   label="filled star"
                   width={size}
                   height={size}
-                  color={color || theme.color.surface.selected}
+                  color={fillColor}
                   aria-hidden="true"
                 />
               </StarOverlay>
