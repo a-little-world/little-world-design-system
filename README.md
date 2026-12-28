@@ -527,7 +527,7 @@ node scripts/link-pack.mjs web --consumer-dir ../your-other-app
 pnpm native:setup
 ```
 
-Builds core + native, copies tarballs into `packages/native/testApp`, and runs `pnpm install` there.
+Builds core + native, copies tarballs into `packages/native/testApp`, and installs them there.
 
 For an external native app, use `pnpm link:pack:native` and copy both tarballs from `local-packages/` into that app's `prebuild/`:
 

@@ -5,6 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  '@a-little-world/little-world-design-system-native>@a-little-world/little-world-design-system-core': file:a-little-world-little-world-design-system-core.tgz
   react-docgen-typescript: 2.2.2
   react-native-reanimated: ~3.16.1
 
@@ -171,22 +172,16 @@ packages:
       graphql:
         optional: true
 
-  '@a-little-world/little-world-design-system-core@1.11.0':
-    resolution: {integrity: sha512-A1LBsxZ/Go5Clj2VQSc+tRvmuHy8o157MLFxGpOYE1FkODWiJNbgD7fEzj5c4r1ntAy+e0463bm4VKYaKJ/yoA==}
-    peerDependencies:
-      react: ^19.0.0
-      react-dom: ^19.0.0
-
   '@a-little-world/little-world-design-system-core@file:a-little-world-little-world-design-system-core.tgz':
-    resolution: {integrity: sha512-yOycWvbxdQnKXQA8tZTsF3/zgYScy3O0e2i71h4OwOMGaQwwnkNs+KMENFn/9bm1oZuHEnP1unVdNUneeJjBnw==, tarball: file:a-little-world-little-world-design-system-core.tgz}
-    version: 1.11.0
+    resolution: {integrity: sha512-+EeZ5Z1c2dykO4w/YjzdnAHCc9xcuVpYET+JF9TSgQC5SGMhh2IS3ISgRIaJqb8QZZ3aQnXxGWccBd+9lSqMkw==, tarball: file:a-little-world-little-world-design-system-core.tgz}
+    version: 1.22.0
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
 
   '@a-little-world/little-world-design-system-native@file:a-little-world-little-world-design-system-native.tgz':
-    resolution: {integrity: sha512-AANaZCTMBU0LCfIgF6KMlAi3tmw0gxHXhlhYjhl0jwPshNifOytEhTi4B5EBXRJ2u9sV+bHwI427CEL85bTSAQ==, tarball: file:a-little-world-little-world-design-system-native.tgz}
-    version: 0.7.3
+    resolution: {integrity: sha512-uHWl99lmqGwiajlpMFglnopYe5DPqPN/JnvUA++o+WRn/g5Mdy+toh+lZcpDWHWr5N6JrdiywktGUCjyZ5drxw==, tarball: file:a-little-world-little-world-design-system-native.tgz}
+    version: 0.12.2
     peerDependencies:
       '@babel/runtime': ^7.27.6
       '@react-navigation/native': ^7.0.14
@@ -5216,15 +5211,6 @@ snapshots:
 
   '@0no-co/graphql.web@1.2.0': {}
 
-  '@a-little-world/little-world-design-system-core@1.11.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)':
-    dependencies:
-      '@babel/runtime': 7.29.7
-      csstype: 3.2.3
-      lodash: 4.18.1
-      react: 19.1.0
-      react-dom: 19.1.0(react@19.1.0)
-      svgson: 5.3.1
-
   '@a-little-world/little-world-design-system-core@file:a-little-world-little-world-design-system-core.tgz(react-dom@19.1.0(react@19.1.0))(react@19.1.0)':
     dependencies:
       '@babel/runtime': 7.29.7
@@ -5236,7 +5222,7 @@ snapshots:
 
   ? '@a-little-world/little-world-design-system-native@file:a-little-world-little-world-design-system-native.tgz(@babel/runtime@7.29.7)(@react-navigation/native@7.2.5(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.10)(react@19.1.0))(react@19.1.0))(@rn-primitives/portal@1.4.0(@types/react@19.1.10)(react-native-web@0.21.2(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.10)(react@19.1.0))(react@19.1.0)(use-sync-external-store@1.6.0(react@19.1.0)))(@types/react@19.1.10)(expo-linear-gradient@15.0.8(expo@54.0.34(@babel/core@7.29.7)(@expo/metro-runtime@6.1.2)(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.10)(react@19.1.0))(react@19.1.0)(typescript@5.9.3))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.10)(react@19.1.0))(react@19.1.0))(react-dom@19.1.0(react@19.1.0))(react-native-svg@15.12.1(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.10)(react@19.1.0))(react@19.1.0))(react-native-web@0.21.2(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.10)(react@19.1.0))(react@19.1.0)(styled-components@6.4.2(css-to-react-native@3.2.0)(react-dom@19.1.0(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.10)(react@19.1.0))(react@19.1.0))'
   : dependencies:
-      '@a-little-world/little-world-design-system-core': 1.11.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      '@a-little-world/little-world-design-system-core': file:a-little-world-little-world-design-system-core.tgz(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       '@babel/runtime': 7.29.7
       '@react-navigation/native': 7.2.5(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.10)(react@19.1.0))(react@19.1.0)
       '@rn-primitives/accordion': 1.4.0(@types/react@19.1.10)(react-dom@19.1.0(react@19.1.0))(react-native-web@0.21.2(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.10)(react@19.1.0))(react@19.1.0)
