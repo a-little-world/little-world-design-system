@@ -71,6 +71,15 @@ export const SwitchRoot = styled(Switch.Root)<{ $hasError?: boolean }>`
     background-color: ${({ theme }) => theme.color.surface.disabled};
     border-color: ${({ theme }) => theme.color.border.disabled};
     cursor: not-allowed;
+
+    &[data-state='checked'] {
+      background-color: color-mix(
+        in srgb,
+        ${coreColors.green35} 40%,
+        ${({ theme }) => theme.color.surface.disabled}
+      );
+      border-color: transparent;
+    }
   }
 `;
 
