@@ -1,5 +1,15 @@
 # @a-little-world/little-world-design-system-core
 
+## 1.23.0
+
+### Minor Changes
+
+- Add the `orange45` core color.
+
+### Patch Changes
+
+- Light theme: `text.accent` is a darker blue (`blue40`) and `text.highlight` a darker orange (`orange45`), so accent and highlighted text meet WCAG AA.
+
 ## 1.22.0
 
 ### Minor Changes

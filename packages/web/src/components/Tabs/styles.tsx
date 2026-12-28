@@ -53,7 +53,8 @@ const pillTriggerStyles = css<{ $activeColor?: string }>`
     border-color: ${({ theme }) => theme.color.border.selected};
     background-color: ${({ theme, $activeColor }) =>
       $activeColor ?? theme.color.surface.selected};
-    color: ${({ theme }) => theme.color.text.button};
+    color: ${({ theme, $activeColor }) =>
+      $activeColor ? theme.color.text.button : theme.color.text.onBold};
   }
 
   &:focus-visible {

@@ -1,5 +1,19 @@
 # @a-little-world/little-world-design-system
 
+## 3.6.2
+
+### Patch Changes
+
+- Tabs: the active pill tab uses black text on the default orange background, so it meets WCAG AA. Tabs with an `activeColor` keep their text color.
+- FileUploader: the button for picking files has a solid background, so its text is readable in dark mode.
+- StarRating: empty stars are outlined instead of filled grey.
+- MultiSelection: unselected options without a background no longer look disabled.
+- Switch: lighter tracks, with an outline when off. A disabled Switch that is on keeps a muted green track, so it can be told apart from one that is off.
+- Combobox: chips of a locked value use normal text colors instead of looking disabled.
+- Updated dependencies
+- Updated dependencies
+  - @a-little-world/little-world-design-system-core@1.23.0
+
 ## 3.6.1
 
 ### Patch Changes

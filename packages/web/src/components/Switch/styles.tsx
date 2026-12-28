@@ -42,7 +42,8 @@ export const LabelContainer = styled.div<{
 export const SwitchRoot = styled(Switch.Root)<{ $hasError?: boolean }>`
   width: 56px;
   height: 32px;
-  background-color: ${coreColors.gray45};
+  background-color: ${({ theme }) => theme.color.border.subtle};
+  border: 1px solid ${coreColors.gray45};
   border-radius: 9999px;
   position: relative;
   -webkit-tap-highlight-color: transparent;
@@ -62,13 +63,23 @@ export const SwitchRoot = styled(Switch.Root)<{ $hasError?: boolean }>`
     `}
 
   &[data-state='checked'] {
-    background-color: ${coreColors.green40};
+    background-color: ${coreColors.green35};
+    border-color: ${coreColors.green35};
   }
 
   &:disabled {
     background-color: ${({ theme }) => theme.color.surface.disabled};
-    box-shadow: inset 0 0 0 1px ${({ theme }) => theme.color.border.disabled};
+    border-color: ${({ theme }) => theme.color.border.disabled};
     cursor: not-allowed;
+
+    &[data-state='checked'] {
+      background-color: color-mix(
+        in srgb,
+        ${coreColors.green35} 40%,
+        ${({ theme }) => theme.color.surface.disabled}
+      );
+      border-color: transparent;
+    }
   }
 `;
 
@@ -84,13 +95,14 @@ export const SwitchThumb = styled(Switch.Thumb)`
   height: 24px;
   background-color: ${coreColors.white};
   border-radius: 9999px;
-  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 0 1px ${coreColors.gray45};
   transition: transform 100ms;
-  transform: translateX(4px);
+  transform: translateX(3px);
   will-change: transform;
 
   &[data-state='checked'] {
-    transform: translateX(28px);
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+    transform: translateX(27px);
   }
 
   &[data-disabled] {

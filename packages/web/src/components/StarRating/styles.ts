@@ -1,5 +1,6 @@
 import styled, { css } from 'styled-components';
 
+import { StarIcon } from '../Icon';
 import Text from '../Text/Text';
 
 export const RatingContainer = styled.div`
@@ -25,6 +26,16 @@ export const StarContainer = styled.button<{ isFocused?: boolean }>`
     box-shadow: 0 0 0 2px #4f46e5;
   }
   padding: ${({ theme }) => theme.spacing.xxsmall};
+`;
+
+export const StarOutline = styled(StarIcon)`
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: ${({ color }) => color};
+    stroke-linejoin: round;
+  }
 `;
 
 export const StarOverlay = styled.div<{

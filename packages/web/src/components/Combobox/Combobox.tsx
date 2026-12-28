@@ -364,6 +364,7 @@ const MultipleCombobox: React.FC<
                     {visibleOptions.map(option => (
                       <ComboboxChip
                         key={option.value}
+                        $disabled={disabled}
                         aria-label={option.label}
                       >
                         <Text tag="span">{option.label}</Text>
@@ -381,7 +382,7 @@ const MultipleCombobox: React.FC<
                       </ComboboxChip>
                     ))}
                     {hiddenCount > 0 && (
-                      <ComboboxChipOverflow>
+                      <ComboboxChipOverflow $disabled={disabled}>
                         +{hiddenCount} more
                       </ComboboxChipOverflow>
                     )}

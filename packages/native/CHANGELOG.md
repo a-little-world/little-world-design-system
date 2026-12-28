@@ -1,5 +1,13 @@
 # @a-little-world/little-world-design-system-native
 
+## 0.12.3
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+  - @a-little-world/little-world-design-system-core@1.23.0
+
 ## 0.12.2
 
 ### Patch Changes

@@ -43,7 +43,7 @@ export const Option = styled.button<{
   color: ${({ theme, $selected, $withBackground }) =>
     $withBackground || $selected
       ? theme.color.text.primary
-      : theme.color.text.disabled};
+      : theme.color.text.tertiary};
   background: ${({ theme }) => theme.color.surface.primary};
   border-radius: 10px;
   box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.03);
