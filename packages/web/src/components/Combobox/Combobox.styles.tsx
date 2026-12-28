@@ -75,7 +75,7 @@ export const ComboboxChips = styled(Combobox.Chips)`
   min-width: 0;
 `;
 
-export const ComboboxChip = styled(Combobox.Chip)`
+export const ComboboxChip = styled(Combobox.Chip)<{ $disabled?: boolean }>`
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -86,7 +86,8 @@ export const ComboboxChip = styled(Combobox.Chip)`
     ${({ theme }) => theme.spacing.xxsmall};
   border-radius: ${({ theme }) => theme.radius.xxxsmall};
   background-color: ${({ theme }) => theme.color.surface.secondary};
-  color: ${({ theme }) => theme.color.text.secondary};
+  color: ${({ $disabled, theme }) =>
+    $disabled ? theme.color.text.disabled : theme.color.text.secondary};
   ${BODY_5_CSS}
   outline: none;
   cursor: default;
@@ -97,7 +98,6 @@ export const ComboboxChip = styled(Combobox.Chip)`
   }
 
   &[data-disabled] {
-    color: ${({ theme }) => theme.color.text.disabled};
     box-shadow: inset 0 0 0 1px ${({ theme }) => theme.color.border.disabled};
   }
 `;
@@ -119,17 +119,14 @@ export const ComboboxChipRemove = styled(Combobox.ChipRemove)`
   }
 `;
 
-export const ComboboxChipOverflow = styled.span`
+export const ComboboxChipOverflow = styled.span<{ $disabled?: boolean }>`
   ${BODY_5_CSS}
   display: inline-flex;
   align-items: center;
   align-self: stretch;
-  color: ${({ theme }) => theme.color.text.tertiary};
+  color: ${({ $disabled, theme }) =>
+    $disabled ? theme.color.text.disabled : theme.color.text.tertiary};
   padding: 0 ${({ theme }) => theme.spacing.xxsmall};
-
-  [data-disabled] & {
-    color: ${({ theme }) => theme.color.text.disabled};
-  }
 `;
 
 export const ComboboxInput = styled(Combobox.Input)<{
